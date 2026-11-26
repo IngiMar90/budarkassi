@@ -11,3 +11,77 @@ dialog{border:1px solid #cbd8d7;border-radius:16px;color:var(--ink);padding:26px
 @media print{body{background:#fff}.app,.toast,dialog:not(#receipt-dialog),.no-print{display:none!important}dialog#receipt-dialog{display:block!important;position:static;max-height:none;width:80mm;border:0;box-shadow:none;padding:0;margin:0;background:#fff;overflow:visible}dialog::backdrop{display:none}.printed-receipt{margin:0;padding:7mm 4mm;box-shadow:none;font-size:10pt}.printed-receipt:after{display:none}@page{size:A4;margin:12mm}}
 
 @media(max-height:720px) and (min-width:1051px){.topbar{height:60px}.toolbar{height:50px}.workspace{padding-top:10px;padding-bottom:10px}.controls-panel{gap:9px;overflow:auto;scrollbar-width:thin}.keypad-shell{padding:8px}.display-top{padding-top:7px}.number-display{font-size:1.6rem;min-height:36px;padding-top:4px}.quantity-status{font-size:.6rem;padding-bottom:6px;min-height:20px}.function-keys{margin-top:8px;margin-bottom:7px}.function-keys button{min-height:30px}.keypad{gap:6px}.keypad button{height:36px;min-height:36px;font-size:1.3rem}.keypad .enter-key{font-size:.9rem}.keypad-hint{display:none}.payment-controls h2{display:none}.pay-button{min-height:48px}.pay-button small{font-size:.6rem}.secondary-actions button{padding-top:7px;padding-bottom:7px}.statusbar{min-height:28px}.drawer-front{min-height:24px}.section-heading{margin-bottom:10px}.categories{padding-top:10px;padding-bottom:10px}.product-hint{padding:8px 0}}
+
+/* A single click switches from the preparation screen to the register itself. */
+.fullscreen-button{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;background:#d0e9dd;color:#214d3c;border:1px solid #b3d2c2;border-radius:7px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.fullscreen-button:hover{background:#e1f4e9}.fullscreen-button>span{font-size:1.3rem;font-weight:400}.exit-fullscreen{display:none}
+@media screen{
+  .kiosk{height:100%;overflow:hidden;background:#cbd5da}
+  .kiosk body{height:100%;overflow:hidden}
+  .kiosk .app{height:100dvh;min-height:0;max-width:none;width:100%;margin:0;background:linear-gradient(145deg,#dce4e7,#cbd5da);box-shadow:inset 0 1px 0 #fff8}
+  .kiosk .topbar,.kiosk .toolbar,.kiosk .statusbar,.kiosk .product-hint,.kiosk .keypad-hint,.kiosk .total-box>p{display:none}
+  .kiosk .workspace{flex:1;min-height:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(220px,.75fr);grid-template-rows:minmax(0,1fr);gap:16px;padding:16px;overflow:hidden}
+  .kiosk .panel{border:2px solid #b4c3c9;box-shadow:0 2px 0 #9facb44d,inset 0 1px 0 #fff;border-radius:10px;min-width:0}
+  .kiosk .products-panel{padding:15px 13px 10px;max-height:none;grid-row:auto}
+  .kiosk .section-heading{margin-bottom:11px}.kiosk .section-heading h2{font-size:1rem}
+  .kiosk .categories{padding:10px 0;scrollbar-width:none}
+  .kiosk .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px;padding:1px 2px 3px 1px;max-height:none;min-height:0;overflow:hidden}
+  .kiosk .product{min-height:0;padding-bottom:9px;box-shadow:0 2px 0 #b6c5c659;flex-shrink:0}
+  .kiosk .product-art{flex:1;min-height:0;height:auto}
+  .kiosk .product-art svg{height:100%;max-height:110px;width:100%;max-width:100px;min-height:0}
+  .kiosk .product-name{flex-shrink:0;font-size:.9rem;margin:8px 8px 4px}
+  .kiosk .product-bottom{margin:0 8px;flex-shrink:0;justify-content:flex-start}
+  .kiosk .product-detail{display:none}.kiosk .product-price{font-size:.9rem}
+  .kiosk .receipt-panel{min-height:0}.kiosk .receipt-heading{padding:18px 16px;margin:0}
+  .kiosk .cart{max-height:none;min-height:0}.kiosk .empty-cart{min-height:0;padding:15px}
+  .kiosk .controls-panel{display:flex;min-height:0;gap:14px;overflow:auto;scrollbar-width:none}
+  .kiosk .keypad-shell{padding:14px;border:2px solid #afbec4;border-radius:10px;background:linear-gradient(135deg,#d3dce0,#c1ced3);flex-shrink:0}
+  .kiosk .number-display{font-size:clamp(1.9rem,4.8vh,3.1rem);min-height:0;line-height:1.3}
+  .kiosk .keypad button{height:clamp(42px,8vh,88px);min-height:42px;font-size:1.7rem}
+  .kiosk .keypad .enter-key{font-size:1rem}
+  .kiosk .function-keys button{min-height:39px}
+  .kiosk .payment-controls{flex-shrink:0}.kiosk .payment-controls h2{display:none}
+  .kiosk .pay-button{min-height:clamp(54px,8vh,86px)}
+  .kiosk .pay-button>span:nth-child(2){font-size:1.1rem}
+  .kiosk .secondary-actions{flex-direction:row;flex-shrink:0}
+  .kiosk .secondary-actions button{font-size:.75rem;padding:8px 3px}
+  .kiosk .total-box{padding:20px 16px}.kiosk .grand-total{flex-wrap:wrap;margin-top:13px}
+  .kiosk .grand-total strong{font-size:clamp(1.8rem,2.8vw,2.6rem)}
+  .kiosk .drawer-front{min-height:36px;padding:0 16px}
+  .kiosk .drawer-label{display:none}
+  .kiosk .exit-fullscreen{display:flex;align-items:center;gap:6px;position:absolute;right:15px;top:3px;min-height:29px;padding:3px 9px;background:#ffffff45;border:1px solid #9babb3;border-radius:5px;color:#3b525e;font-size:.73rem;font-weight:600}
+  .kiosk .exit-fullscreen:hover{background:#fff9}.kiosk .exit-fullscreen>span{font-size:1rem}
+}
+@media screen and (max-height:760px){
+  .kiosk .workspace{padding:10px;gap:10px}.kiosk .products-panel{padding:12px 10px 8px}
+  .kiosk .keypad-shell{padding:10px}.kiosk .controls-panel{gap:10px}
+  .kiosk .number-display{font-size:2rem}.kiosk .display-top{padding-top:8px}
+  .kiosk .keypad button{height:clamp(38px,7.8vh,59px);min-height:38px}
+  .kiosk .function-keys button{min-height:33px}.kiosk .function-keys{margin-top:9px}
+  .kiosk .pay-button{min-height:52px}.kiosk .pay-button>span:nth-child(2){font-size:1rem}
+  .kiosk .receipt-heading{padding:15px 13px}.kiosk .total-box{padding:15px 13px}
+  .kiosk .product-name{font-size:.84rem;margin-top:6px;margin-bottom:3px}.kiosk .product{padding-bottom:7px}
+}
+@media screen and (max-width:900px){
+  .kiosk .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:minmax(170px,34%) minmax(0,1fr)}
+  .kiosk .products-panel{grid-column:1/-1;grid-row:1;padding-top:10px}.kiosk .products-panel>.section-heading,.kiosk .products-panel>.search{display:none}
+  .kiosk .categories{padding-top:0;padding-bottom:8px}
+  .kiosk .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:100px;overflow:auto}
+  .kiosk .product-art svg{max-height:65px}.kiosk .product-code{display:none}
+  .kiosk .receipt-panel{grid-column:1;grid-row:2;order:initial}.kiosk .receipt-heading h2{font-size:.85rem}
+  .kiosk .receipt-heading .open-tag{display:none}.kiosk .receipt-columns{padding:10px;font-size:.55rem}
+  .kiosk .cart-row{padding:11px 9px;gap:5px;flex-wrap:wrap}.kiosk .cart-row strong{font-size:.8rem}
+  .kiosk .cart-tools{padding:8px;gap:4px}.kiosk .cart-tools>span{display:none}.kiosk .cart-tools button{width:32px;height:32px}
+  .kiosk .grand-total{display:flex;flex-direction:column;gap:5px}.kiosk .grand-total strong{font-size:1.65rem;letter-spacing:-.7px}
+  .kiosk .controls-panel{grid-column:2;grid-row:2;order:initial;display:flex;gap:9px}
+  .kiosk .keypad-shell{padding:8px}.kiosk .display-top{font-size:.5rem;padding-left:8px;padding-right:8px}
+  .kiosk .number-display{font-size:1.6rem;padding-left:8px;padding-right:8px}
+  .kiosk .function-keys{gap:5px}.kiosk .function-keys span{display:none}
+  .kiosk .keypad{gap:6px}.kiosk .keypad button{height:38px;min-height:38px;font-size:1.25rem}
+  .kiosk .pay-button{padding:8px;gap:7px;min-height:49px}.kiosk .pay-button small{display:none}
+  .kiosk .pay-button>span:nth-child(2){font-size:.85rem}.kiosk .pay-button>svg{width:22px}
+  .kiosk .secondary-actions{flex-direction:column;margin-top:auto;gap:1px}.kiosk .secondary-actions button{font-size:.65rem;padding:5px 2px}
+  .kiosk .empty-cart p{font-size:.7rem}.kiosk .empty-cart svg{width:32px;height:38px;margin-bottom:10px}
+  .kiosk .drawer-handle{width:80px;margin-right:60px}.kiosk .drawer-lock{left:15px}
+  .fullscreen-button{padding:7px 10px;font-size:.75rem;gap:6px}
+}

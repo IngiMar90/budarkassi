@@ -243,8 +243,26 @@ $('help').addEventListener('click', () => $('help-dialog').showModal());
 document.querySelectorAll('.close-dialog').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
 function renderSound() { $('sound').textContent = sound ? '♪' : '♪̸'; $('sound').setAttribute('aria-label', sound ? 'Slökkva á hljóði' : 'Kveikja á hljóði'); $('sound').setAttribute('aria-pressed', String(sound)); }
 $('sound').addEventListener('click', () => { sound = !sound; safeWrite('budarkassi-sound', sound); renderSound(); if (sound) beep(); });
-$('fullscreen').addEventListener('click', async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch { toast('Notaðu F11 á lyklaborðinu til að fylla skjá.'); } });
-document.addEventListener('fullscreenchange', () => $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? 'Hætta í fullum skjá' : 'Fylla skjá'));
+function setRegisterMode(enabled) {
+  document.documentElement.classList.toggle('kiosk', enabled);
+  if (!enabled) $('fullscreen').focus({ preventScroll: true });
+}
+$('fullscreen').addEventListener('click', async () => {
+  // Native fullscreen requires a click. Keep a clean register layout as a fallback.
+  setRegisterMode(true);
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+  } catch { toast('Kassahamur virkur. Notaðu F11 til að fela einnig vafrastikuna.'); }
+});
+$('exit-fullscreen').addEventListener('click', async () => {
+  if (document.fullscreenElement) {
+    try { await document.exitFullscreen(); } catch { toast('Ýttu á Esc til að loka fullum skjá.'); }
+  } else setRegisterMode(false);
+});
+document.addEventListener('fullscreenchange', () => setRegisterMode(Boolean(document.fullscreenElement)));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !document.fullscreenElement && !document.querySelector('dialog[open]') && document.documentElement.classList.contains('kiosk')) setRegisterMode(false);
+});
 document.addEventListener('keydown', event => {
   if (document.querySelector('dialog[open]') || event.ctrlKey || event.altKey || event.metaKey || event.target.matches('input,textarea,select')) return;
   if (/^\d$/.test(event.key)) { event.preventDefault(); appendDigit(event.key); }

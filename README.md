@@ -2,7 +2,7 @@
 
 Íslenskur æfingabúðarkassi fyrir verklega stærðfræði og búðarleik. Virkar í vafra á tölvu, Chromebook og spjaldtölvu. Enginn innskráningarskjár, þjónn, greiðslukerfi eða gagnasafn er í forritinu.
 
-Forritið er einnig birt sem einkaforskoðun á https://budarkassinn-ingi.xalzir.chatgpt.site. GitHub-geymslan geymir frumkóðann; sjá leiðbeiningar um GitHub Pages hér að neðan fyrir sjálfstæða birtingu.
+Opnaðu forritið á https://budarkassinn-ingi.xalzir.chatgpt.site. Allir með tengilinn geta notað kassann án ChatGPT-aðgangs eða annarrar innskráningar. GitHub-geymslan geymir frumkóðann; sjá leiðbeiningar um GitHub Pages hér að neðan fyrir sjálfstæða birtingu.
 
 ## Notkun
 
@@ -13,7 +13,10 @@ Forritið er einnig birt sem einkaforskoðun á https://budarkassinn-ingi.xalzir
 - Veldu **Kort** og leggðu æfingakortið að posanum til að líkja eftir snertilausri greiðslu.
 - Eftir greiðslu birtist prentanleg kvittun. Síðasta kvittun er varðveitt á tækinu.
 - **Lág verð**: 10, 20, 50 og 100 kr. **Venjuleg verð**: hærri, tilbúin æfingaverð. Verðbreyting hreinsar körfuna eftir staðfestingu.
-- Hægt er að slökkva á kassahljóðinu og fylla skjáinn.
+- **Fullur skjár** opnar hreinan kassaham, felur vafrastikur þegar vafrinn styður það og felur haus, verðstillingar og aukatexta. Veldu verðstillingu áður en kassahamur er opnaður.
+- Í kassaham fylla vörur, kvittun og talnaborð skjáinn. Á venjulegum tölvuskjá eru allar 16 vörurnar sýnilegar án þess að fletta.
+- Veldu **Loka fullum skjá** neðst eða ýttu á Esc til að fara til baka. Ef vafrinn hafnar fullskjástillingu heldur hreinn kassahamur sér og F11 getur falið vafrastikuna.
+- Hægt er að slökkva á kassahljóðinu áður en kassahamur er opnaður.
 
 Allar greiðslur eru æfingar. Ekki er beðið um raunverulegar kortaupplýsingar. Engar ytri myndir, letur, greiningar eða aðrar nettengdar þjónustur eru sóttar af forritinu.
 

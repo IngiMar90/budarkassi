@@ -85,3 +85,17 @@ dialog{border:1px solid #cbd8d7;border-radius:16px;color:var(--ink);padding:26px
   .kiosk .drawer-handle{width:80px;margin-right:60px}.kiosk .drawer-lock{left:15px}
   .fullscreen-button{padding:7px 10px;font-size:.75rem;gap:6px}
 }
+
+/* Keep the register controls fixed while browsing a larger product catalog. */
+.categories{flex-wrap:wrap;max-height:126px;overflow-y:auto;align-content:flex-start}
+.product-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;min-height:53px;padding:8px 0;border-top:1px solid #e2e9e7;background:#fff}
+.product-pagination button{min-height:36px;min-width:66px;padding:8px 12px;background:#edf3f0;border:1px solid #c9d8d1;border-radius:6px;color:#2c5c48;font-size:.85rem;font-weight:650}
+.product-pagination button:not(:disabled):hover{background:#dcece3}
+.product-pagination>div{text-align:center;line-height:1.4}
+.product-pagination strong{display:block;font-size:.83rem;font-weight:650;color:#3c5b51}
+.product-pagination span{display:block;font-size:.72rem;color:#71877d}
+.product-name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2;max-height:2.4em}
+.kiosk .products-panel>.section-heading{display:none}
+.kiosk .categories{flex-wrap:wrap;max-height:112px;overflow:auto;scrollbar-width:thin}
+.kiosk .product-pagination{min-height:50px;margin-top:6px;padding:7px 0 0}
+@media screen and (max-width:900px){.kiosk .categories{max-height:85px;flex-shrink:0}.kiosk .product-pagination{min-height:42px;margin-top:3px;padding-top:4px}.kiosk .product-pagination button{min-height:32px;font-size:.78rem;padding:5px 10px}.kiosk .product-pagination strong{font-size:.75rem}.kiosk .product-pagination span{display:none}.kiosk .products-panel{grid-row:1;min-height:0}.kiosk .product-grid{grid-auto-rows:100px}}

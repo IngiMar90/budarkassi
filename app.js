@@ -1,4 +1,5 @@
-import { PRODUCTS, money, formatNumber, validAmount, total, addItem, setQuantity, payment, changeBreakdown } from './pos.mjs';
+import { PRODUCTS, money, formatNumber, validAmount, total, addItem, setQuantity, payment, changeBreakdown, catalogPage } from './pos.mjs';
+import { illustration } from './product-art.mjs';
 
 const $ = id => document.getElementById(id);
 const safeRead = (key, fallback) => { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } };
@@ -10,6 +11,7 @@ let easy = safeRead('budarkassi-easy', false) === true;
 let sound = safeRead('budarkassi-sound', true) !== false;
 let cart = [], selected = null, category = 'Allt', entry = '', nextQty = 1, entryMode = 'price';
 let confirmAction = null, toastTimer, audioContext;
+let productPage = 0;
 let lastReceipt = safeRead('budarkassi-last-receipt', null);
 if (lastReceipt) {
   try {
@@ -20,26 +22,6 @@ if (lastReceipt) {
   } catch { lastReceipt = null; }
 }
 
-// Small local vector illustrations keep the till fast and usable without external assets.
-const art = {
-  milk: '<path d="M35 15h29l9 16v66H27V31z" fill="#fffdf7"/><path d="M35 15h29l9 16H27z" fill="#9bbfe1"/><path d="M35 15l8 16h30L64 15z" fill="#c4dbef"/><path d="M27 47h46v30H27z" fill="#4e87b5"/><path d="M35 15V9h29v6" fill="#e8f2fa"/><text x="50" y="65" text-anchor="middle" fill="white" font-size="10" font-family="sans-serif" font-weight="700">MJÓLK</text><path d="M46 84q-9 10 4 10t4-10l-4-6z" fill="#97bcd9"/>',
-  bread: '<path d="M18 43q-4-27 18-25 13-18 29-2 22-1 20 26l-4 48H23z" fill="#b87939"/><path d="M25 41q-3-20 14-18 11-14 23-1 18-2 16 19l-3 40H29z" fill="#e2b475"/><path d="M32 46q18-8 36 0M33 59q17-8 34 0M34 72q16-7 32 0" stroke="#c28b4d" stroke-width="4" fill="none"/><path d="M20 59h62v28H20z" fill="#fff8e3" fill-opacity=".8"/><text x="51" y="77" text-anchor="middle" fill="#886338" font-size="10" font-family="sans-serif" font-weight="700">BRAUÐ</text>',
-  apple: '<path d="M51 35q-22-17-34 6-9 24 13 48 10 9 20 3 14 7 24-4 19-23 11-46-10-21-34-7" fill="#cf4d43"/><path d="M51 36q1-15 8-24" stroke="#715332" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M55 23q10-22 27-11-7 18-27 11" fill="#5f8e50"/><path d="M29 46q-8 11-6 20" stroke="#ef9a84" stroke-width="5" fill="none" stroke-linecap="round"/>',
-  banana: '<path d="M23 25q0 51 49 46l11-15q-10 40-40 35Q10 82 14 37z" fill="#d4a83b"/><path d="M27 24q-3 41 43 43l11-13Q66 92 39 81 16 71 20 36z" fill="#f3cf60"/><path d="M21 24l2-10 7 2-1 12zM77 54l8-7 5 5-8 9z" fill="#8d7943"/><path d="M27 42q3 28 30 32" stroke="#ffe697" stroke-width="4" fill="none" stroke-linecap="round"/>',
-  cheese: '<path d="M15 51l49-27 23 22v41H15z" fill="#e0ab3e"/><path d="M15 51l49-27 23 22-49 21z" fill="#f8dc72"/><path d="M15 51l23 16v26L15 81z" fill="#ecc053"/><path d="M38 67l49-21v35L38 93z" fill="#f0c755"/><ellipse cx="61" cy="64" rx="7" ry="6" fill="#dca83a"/><ellipse cx="73" cy="77" rx="5" ry="4" fill="#dca83a"/><ellipse cx="49" cy="83" rx="4" ry="4" fill="#dca83a"/><ellipse cx="53" cy="44" rx="7" ry="4" fill="#dfb34a"/>',
-  eggs: '<path d="M12 66h76l-7 29H20z" fill="#ad9c85"/><path d="M14 60h72l3 15H11z" fill="#c7b99e"/><ellipse cx="30" cy="54" rx="12" ry="20" fill="#f9eed6"/><ellipse cx="51" cy="51" rx="12" ry="21" fill="#efdfbe"/><ellipse cx="72" cy="54" rx="12" ry="20" fill="#fff5df"/><path d="M12 72h76v11H12z" fill="#b9a98e"/><path d="M25 85h50" stroke="#8f816b" stroke-width="2"/><text x="50" y="80" text-anchor="middle" fill="#665d4c" font-size="9" font-family="sans-serif" font-weight="700">6 EGG</text>',
-  skyr: '<path d="M25 36h51L69 94H32z" fill="#fdfdf8"/><ellipse cx="50" cy="36" rx="29" ry="8" fill="#8998cc"/><path d="M28 49h46l-4 32H32z" fill="#536ca9"/><text x="51" y="69" text-anchor="middle" fill="white" font-size="14" font-family="sans-serif" font-weight="800">SKYR</text><ellipse cx="50" cy="34" rx="26" ry="5" fill="#b5bfe2"/><circle cx="46" cy="87" r="4" fill="#7988bb"/><circle cx="54" cy="88" r="4" fill="#929ac8"/>',
-  juice: '<path d="M34 16h30l9 16v65H26V32z" fill="#f4b356"/><path d="M34 16h30l9 16H26z" fill="#f8d392"/><path d="M26 47h47v36H26z" fill="#fff9e3"/><circle cx="49" cy="64" r="13" fill="#e89034"/><path d="M49 52v24M38 64h23M41 56l17 17M41 73l17-17" stroke="#ffd796" stroke-width="2"/><path d="M50 50q3-12 13-10-2 9-13 10" fill="#678d4b"/><rect x="57" y="20" width="9" height="6" rx="2" fill="#fff6df"/>',
-  carrot: '<path d="M45 35q15-6 24 7L33 98z" fill="#e99041"/><path d="M45 35l7-19M54 35l14-19M48 35L36 16" stroke="#669152" stroke-width="7" stroke-linecap="round"/><path d="M47 51l11 5M43 66l8 4M38 81l7 3" stroke="#c77532" stroke-width="3" stroke-linecap="round"/>',
-  cookies: '<path d="M20 22h62v72H20z" fill="#c59162"/><path d="M20 22l9 4 8-4 8 4 8-4 9 4 10-4 10 4v-6H20z" fill="#99734e"/><path d="M20 42h62v40H20z" fill="#f5e7c8"/><circle cx="51" cy="62" r="17" fill="#c79355"/><circle cx="45" cy="56" r="3" fill="#705140"/><circle cx="57" cy="62" r="3" fill="#705140"/><circle cx="46" cy="69" r="3" fill="#705140"/><text x="51" y="36" text-anchor="middle" fill="#fff4dc" font-size="10" font-family="sans-serif" font-weight="700">KEX</text>',
-  water: '<path d="M40 19h21v13l10 12v51H29V44l11-12z" fill="#c8e3ec"/><path d="M33 47h34v44H33z" fill="#a1d1e3" fill-opacity=".65"/><path d="M29 53h42v27H29z" fill="#5f9eac"/><text x="50" y="70" text-anchor="middle" fill="white" font-size="10" font-family="sans-serif" font-weight="700">VATN</text><rect x="38" y="13" width="25" height="11" rx="3" fill="#6797aa"/><path d="M37 39v9M37 85v7" stroke="#edfaff" stroke-width="4" stroke-linecap="round"/>',
-  cereal: '<path d="M24 15h53v81H24z" fill="#d47b52"/><path d="M24 15l8-5h52l-7 5z" fill="#e5a77e"/><path d="M77 15l7-5v80l-7 6z" fill="#ac674b"/><path d="M29 29h43v23H29z" fill="#fff4dd"/><text x="50" y="39" text-anchor="middle" fill="#a35f40" font-size="7" font-family="sans-serif" font-weight="700">GÓÐAN</text><text x="50" y="48" text-anchor="middle" fill="#a35f40" font-size="7" font-family="sans-serif" font-weight="700">DAGINN</text><ellipse cx="50" cy="73" rx="19" ry="10" fill="#f8d9a5"/><path d="M31 73q2 18 19 18t19-18" fill="#fff9ed"/><path d="M38 71l5-5 5 6 5-7 9 7" fill="none" stroke="#c79342" stroke-width="5"/>',
-  yogurt: '<path d="M27 35h47l-6 59H34z" fill="#fff9f4"/><ellipse cx="50" cy="35" rx="27" ry="7" fill="#d185a0"/><path d="M30 49h42l-3 30H33z" fill="#d080a0"/><text x="51" y="67" text-anchor="middle" fill="white" font-size="9" font-family="sans-serif" font-weight="700">JÓGÚRT</text><path d="M44 83q7-6 14 0l-7 10z" fill="#c9616a"/><path d="M45 82l5-4 7 4" fill="#7b9a5a"/>',
-  cucumber: '<path d="M26 82Q23 65 56 23q12-12 22-1 8 10-3 24L43 88q-12 12-17-6" fill="#5b8950"/><path d="M34 82Q36 65 66 29" stroke="#85a96d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 76l4 3M50 60l4 3M59 45l4 3" stroke="#3f6f3d" stroke-width="2"/>',
-  coffee: '<path d="M29 14h43l6 22-4 60H25l-3-60z" fill="#746253"/><path d="M29 14h43l-5 10H32z" fill="#9d8c75"/><path d="M25 42h50v38H25z" fill="#e1d1b7"/><text x="50" y="56" text-anchor="middle" fill="#685341" font-size="10" font-family="sans-serif" font-weight="700">KAFFI</text><ellipse cx="50" cy="68" rx="7" ry="10" transform="rotate(32 50 68)" fill="#7b5a42"/><path d="M49 61q5 7 1 14" fill="none" stroke="#c4a582" stroke-width="2"/>',
-  butter: '<path d="M16 43l23-16h49v49L65 92H16z" fill="#d3b754"/><path d="M16 43h49v49H16z" fill="#f8e9a4"/><path d="M65 43l23-16v49L65 92z" fill="#dfc46a"/><path d="M16 43l23-16h49L65 43z" fill="#fff4c7"/><path d="M16 56h49v22H16z" fill="#698f5d"/><text x="41" y="71" text-anchor="middle" fill="white" font-size="9" font-family="sans-serif" font-weight="700">SMJÖR</text>'
-};
-const illustration = icon => `<svg viewBox="0 0 100 110" aria-hidden="true">${art[icon] || art.cereal}</svg>`;
 const productPrice = product => easy ? product.easy : product.price;
 const catalog = () => PRODUCTS.map(product => ({ ...product, price: productPrice(product) }));
 
@@ -69,10 +51,15 @@ function toast(message) {
 }
 function status(message) { $('status').textContent = message; }
 function renderProducts() {
-  const query = $('search').value.trim().toLocaleLowerCase('is');
-  const products = catalog().filter(product => (category === 'Allt' || product.category === category) && (!query || `${product.name} ${product.id}`.toLocaleLowerCase('is').includes(query)));
-  $('product-count').textContent = `${products.length} ${products.length === 1 ? 'vara' : 'vörur'}`;
-  $('products').innerHTML = products.length ? products.map(product => `<button class="product" data-product="${product.id}" aria-label="${product.name}, ${money(product.price)}" style="--product-bg:${product.color}"><span class="product-art">${illustration(product.icon)}</span><span class="product-code">${product.id}</span><span class="product-name">${product.name}</span><span class="product-bottom"><span class="product-detail">${product.detail}</span><span class="product-price">${money(product.price)}</span></span></button>`).join('') : '<p class="empty-search">Engin vara fannst.<br>Prófaðu annað heiti eða vörunúmer.</p>';
+  const result = catalogPage(catalog(), { category, query: $('search').value, page: productPage });
+  productPage = result.page;
+  $('product-count').textContent = `${result.count} ${result.count === 1 ? 'vara' : 'vörur'}`;
+  $('products').innerHTML = result.items.length ? result.items.map(product => `<button class="product" data-product="${product.id}" title="${product.name}" aria-label="${product.name}, ${money(product.price)}" style="--product-bg:${product.color}"><span class="product-art">${illustration(product)}</span><span class="product-code">${product.id}</span><span class="product-name">${product.name}</span><span class="product-bottom"><span class="product-detail">${product.detail}</span><span class="product-price">${money(product.price)}</span></span></button>`).join('') : '<p class="empty-search">Engin vara fannst.<br>Prófaðu annað heiti eða vörunúmer.</p>';
+  $('page-info').textContent = `Síða ${result.page + 1} af ${result.pages}`;
+  $('page-range').textContent = `${result.start}–${result.end} af ${result.count}`;
+  $('previous-products').disabled = result.page === 0;
+  $('next-products').disabled = result.page >= result.pages - 1;
+  $('products').scrollTop = 0;
   $('normal-prices').setAttribute('aria-pressed', String(!easy));
   $('easy-prices').setAttribute('aria-pressed', String(easy));
 }
@@ -194,14 +181,16 @@ $('products').addEventListener('click', event => {
 });
 $('categories').addEventListener('click', event => {
   const button = event.target.closest('[data-category]'); if (!button) return;
-  category = button.dataset.category; renderCategories(); renderProducts();
+  category = button.dataset.category; productPage = 0; renderCategories(); renderProducts();
 });
-$('search').addEventListener('input', renderProducts);
+$('search').addEventListener('input', () => { productPage = 0; renderProducts(); });
+$('previous-products').addEventListener('click', () => { productPage -= 1; renderProducts(); });
+$('next-products').addEventListener('click', () => { productPage += 1; renderProducts(); });
 $('search').addEventListener('keydown', event => {
   if (event.key !== 'Enter') return;
   const query = $('search').value.trim().toLocaleLowerCase('is');
   const product = catalog().find(product => product.id === query || product.name.toLocaleLowerCase('is') === query);
-  if (product) { addProduct(product); $('search').value = ''; renderProducts(); }
+  if (product) { addProduct(product); $('search').value = ''; productPage = 0; renderProducts(); }
   else toast('Veldu vöru eða sláðu inn nákvæmt vörunúmer.');
 });
 $('cart').addEventListener('click', event => { const row = event.target.closest('[data-cart-id]'); if (row) { selected = row.dataset.cartId; renderCart(); $('cart').querySelector(`[data-cart-id="${selected}"]`)?.focus({ preventScroll: true }); } });

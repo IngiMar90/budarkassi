@@ -6,6 +6,7 @@ Opnaðu forritið á https://budarkassinn-ingi.xalzir.chatgpt.site. Allir með t
 
 ## Notkun
 
+- Notaðu vöruflokka, leit eða **Fyrri / Næsta** til að finna vörur. Leit leitar í öllum vörum í völdum flokki og styður bæði heiti og vörunúmer.
 - Veldu mynd af vöru til að skrá hana. Endurtekin snerting bætir við fjöldann.
 - Veldu línu á kvittuninni til að breyta fjölda eða eyða henni.
 - Talnaborðið skráir eigið verð. Notaðu × til að stilla fjölda fyrir næstu vöru.
@@ -14,7 +15,7 @@ Opnaðu forritið á https://budarkassinn-ingi.xalzir.chatgpt.site. Allir með t
 - Eftir greiðslu birtist prentanleg kvittun. Síðasta kvittun er varðveitt á tækinu.
 - **Lág verð**: 10, 20, 50 og 100 kr. **Venjuleg verð**: hærri, tilbúin æfingaverð. Verðbreyting hreinsar körfuna eftir staðfestingu.
 - **Fullur skjár** opnar hreinan kassaham, felur vafrastikur þegar vafrinn styður það og felur haus, verðstillingar og aukatexta. Veldu verðstillingu áður en kassahamur er opnaður.
-- Í kassaham fylla vörur, kvittun og talnaborð skjáinn. Á venjulegum tölvuskjá eru allar 16 vörurnar sýnilegar án þess að fletta.
+- Í kassaham fylla vörur, kvittun og talnaborð skjáinn. Vörulistinn inniheldur 100 vörur í níu flokkum. Sýndar eru allt að 16 vörur í einu; Fyrri og Næsta skipta um vörusíðu án þess að færa kvittun eða talnaborð.
 - Veldu **Loka fullum skjá** neðst eða ýttu á Esc til að fara til baka. Ef vafrinn hafnar fullskjástillingu heldur hreinn kassahamur sér og F11 getur falið vafrastikuna.
 - Hægt er að slökkva á kassahljóðinu áður en kassahamur er opnaður.
 

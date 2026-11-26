@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192d30">
+  <meta name="description" content="Íslenskur æfingabúðarkassi með vörum, talnaborði, peningum, kortagreiðslu og kvittunum.">
+  <title>Búðarkassinn · Æfingakassi</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><div><h1>Búðarkassinn<span class="brand-dot">.</span></h1><p>Litla búðin okkar</p></div></div>
+      <span class="training-badge">ÆFINGAKASSI</span>
+      <div class="top-actions"><button id="sound" class="icon-button" aria-label="Slökkva á hljóði" title="Hljóð">♪</button><button id="fullscreen" class="icon-button" aria-label="Fylla skjá" title="Fylla skjá">⛶</button><button id="help" class="help-button">? <span>Hjálp</span></button></div>
+    </header>
+    <div class="toolbar">
+      <div class="register-name"><span class="live-dot"></span><strong>Kassi 01</strong><span class="muted divider">|</span><span id="date"></span></div>
+      <div class="price-control"><span>Verðstilling</span><div class="segmented" role="group" aria-label="Verðstilling"><button id="normal-prices" aria-pressed="true">Venjuleg verð</button><button id="easy-prices" aria-pressed="false">Lág verð</button></div></div>
+    </div>
+    <main class="workspace">
+      <section class="products-panel panel" aria-label="Vörur">
+        <div class="section-heading"><h2>Vörur</h2><span id="product-count">16 vörur</span></div>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Leita að vöru eða vörunúmeri" autocomplete="off" aria-label="Leita að vöru eða vörunúmeri"><kbd>/</kbd></label>
+        <div id="categories" class="categories" aria-label="Vöruflokkar"></div>
+        <div id="products" class="product-grid"></div>
+        <div class="product-hint"><span aria-hidden="true">▥</span> Veldu vöru til að setja á kvittunina.</div>
+      </section>
+      <section class="receipt-panel panel" aria-label="Núverandi viðskipti">
+        <div class="section-heading receipt-heading"><div><h2>Núverandi viðskipti</h2><span id="sale-number">Kvittun #0001</span></div><span class="open-tag">OPIÐ</span></div>
+        <div class="receipt-columns"><span>VARA / FJÖLDI</span><span>UPPHÆÐ</span></div>
+        <div id="cart" class="cart" aria-label="Vörur á kvittun"></div>
+        <div class="cart-tools"><button id="decrease" aria-label="Fækka valinni vöru">−</button><span id="selection-label">Veldu línu til að breyta</span><button id="increase" aria-label="Fjölga valinni vöru">+</button><button id="remove" class="remove-line" title="Eyða valinni línu" aria-label="Eyða valinni línu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg></button></div>
+        <div class="total-box"><div><span>Samtals vörur</span><span id="item-count">0</span></div><div class="grand-total"><span>Samtals</span><strong id="total" aria-live="polite">0 kr.</strong></div><p>Allar upphæðir eru æfingaverð.</p></div>
+      </section>
+      <section class="controls-panel" aria-label="Talnaborð og greiðslur">
+        <div class="keypad-shell"><div class="display-top"><span id="entry-label">INNSLÁTTUR · VERÐ</span><span>ISK</span></div><output id="entry" class="number-display" aria-live="polite">0</output><div id="quantity-status" class="quantity-status">1 × næsta vara</div>
+          <div class="function-keys"><button id="clear-entry">C <span>Hreinsa</span></button><button id="quantity">× <span>Fjöldi</span></button><button id="backspace" aria-label="Eyða síðasta tölustaf">⌫</button></div>
+          <div id="keypad" class="keypad"><button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button><button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button><button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button><button data-digit="00">00</button><button data-digit="0">0</button><button id="add-price" class="enter-key" title="Skrá verð" aria-label="Skrá verð">OK</button></div>
+          <p class="keypad-hint" id="keypad-hint">Sláðu inn verð og ýttu á OK.</p>
+        </div>
+        <div class="payment-controls"><h2>Greiðsla</h2><button id="pay-cash" class="pay-button cash-button"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="24" height="16" rx="2"/><circle cx="14" cy="12" r="3.5"/><path d="M6 8h2M20 16h2"/></svg><span>Reiðufé<small>Peningar</small></span><span class="button-key">F2</span></button><button id="pay-card" class="pay-button card-button"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="24" height="16" rx="3"/><path d="M2 10h24M6 16h6"/></svg><span>Kort<small>Kortagreiðsla</small></span><span class="button-key">F3</span></button></div>
+        <div class="secondary-actions"><button id="last-receipt">Síðasta kvittun</button><button id="new-sale" class="cancel-sale">Hætta við kaup</button></div>
+      </section>
+    </main>
+    <footer class="statusbar"><span><span class="live-dot"></span><span id="status">Tilbúið fyrir næsta viðskiptavin</span></span><span class="footer-note">Æfing · Engar raunverulegar greiðslur</span><time id="clock"></time></footer>
+    <div class="drawer-front" aria-hidden="true"><div class="drawer-lock"><span></span></div><div class="drawer-handle"></div><span>KASSI 01</span></div>
+  </div>
+  <dialog id="cash-dialog" class="payment-dialog" aria-labelledby="cash-title"><div class="dialog-top"><span class="eyebrow">GREIÐSLA MEÐ PENINGUM</span><button class="close-dialog" aria-label="Loka">×</button></div><h2 id="cash-title">Reiðufé</h2><div class="payment-total"><span>Til greiðslu</span><strong id="cash-total"></strong></div><label class="cash-input-label" for="received">Viðskiptavinur greiðir</label><div class="amount-input"><input id="received" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span>kr.</span></div><div id="cash-chips" class="cash-chips"></div><div class="cash-input-actions"><button id="exact-cash">Nákvæm upphæð</button><button id="clear-cash">Hreinsa</button></div><div id="cash-feedback" class="cash-feedback" aria-live="polite"></div><button id="finish-cash" class="dialog-primary">Ljúka greiðslu</button><p class="dialog-note">Smelltu á peningana til að leggja upphæðir saman.</p></dialog>
+  <dialog id="card-dialog" class="card-dialog" aria-labelledby="card-title"><div class="dialog-top"><span class="eyebrow">KORTAGREIÐSLA</span><button class="close-dialog" aria-label="Loka">×</button></div><div class="terminal"><div class="terminal-brand">BÚÐARKASSINN</div><div class="terminal-screen"><span id="card-title">Til greiðslu</span><strong id="card-total"></strong><svg class="contactless" viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M24 24q8 8 0 16M35 16q16 16 0 32M46 8q24 24 0 48M57 1q31 31 0 62"/></svg><span>Snertilaus greiðsla</span></div><div class="terminal-slots" aria-hidden="true"><i></i><i></i><i></i></div><button id="finish-card" class="tap-card"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="24" height="16" rx="3"/><path d="M2 10h24"/></svg> Leggja kort að posa</button></div><p class="dialog-note">Æfingagreiðsla · Ekki þarf að slá inn kortaupplýsingar.</p></dialog>
+  <dialog id="receipt-dialog" class="receipt-dialog" aria-labelledby="receipt-title"><div class="dialog-top no-print"><span class="eyebrow">VIÐSKIPTI LOKIÐ</span><button class="close-dialog" aria-label="Loka">×</button></div><div id="printed-receipt" class="printed-receipt"></div><div id="change-coins" class="change-coins no-print"></div><div class="receipt-dialog-actions no-print"><button id="print-receipt">Prenta kvittun</button><button id="next-customer" class="dialog-primary">Næsti viðskiptavinur</button></div></dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">Hætta við kaupin?</h2><p id="confirm-message"></p><div class="confirm-actions"><button id="confirm-no">Halda áfram</button><button id="confirm-yes" class="danger-button">Hætta við kaup</button></div></dialog>
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><span class="eyebrow">VELKOMIN Í BÚÐINA</span><button class="close-dialog" aria-label="Loka">×</button></div><h2 id="help-title">Svona notarðu kassann</h2><ol><li><strong>Veldu vörur.</strong> Smelltu á mynd af vöru. Smelltu aftur til að bæta annarri eins við.</li><li><strong>Breyttu fjölda.</strong> Veldu línu á kvittuninni og notaðu + eða −. Ruslatunnan eyðir línunni.</li><li><strong>Skráðu eigið verð.</strong> Sláðu inn upphæð á talnaborðinu og ýttu á OK.</li><li><strong>Taktu við greiðslu.</strong> Veldu Reiðufé og skráðu peningana sem þú færð. Eða veldu Kort og leggðu æfingakortið að posanum.</li><li><strong>Skoðaðu kvittunina.</strong> Kassinn sýnir afganginn. Veldu síðan Næsti viðskiptavinur.</li></ol><div class="help-tip"><strong>Fyrir kennarann</strong><p>„Lág verð“ notar 10, 20, 50 og 100 kr. „Venjuleg verð“ notar hærri æfingaverð. Engin greiðsla er raunveruleg og engar upplýsingar eru sendar frá kassanum.</p></div><p class="keyboard-help">Lyklaborð: tölur = verð · Enter = OK · F2 = reiðufé · F3 = kort · / = leit · Esc = loka glugga</p></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
